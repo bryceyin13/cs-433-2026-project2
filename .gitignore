@@ -1,0 +1,6 @@
+/tmp/
+/.conda/
+/runs/
+/data/vmr/raw/
+/data/vmr/prepared/
+__pycache__/

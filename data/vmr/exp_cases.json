@@ -1,0 +1,130 @@
+{
+  "resolutions": [
+    256,
+    512,
+    1024
+  ],
+  "metric_samples": 100000,
+  "cases": [
+    {
+      "model": "0019_H_AO_COA",
+      "subset": "train"
+    },
+    {
+      "model": "0022_H_AO_MFS",
+      "subset": "train"
+    },
+    {
+      "model": "0029_H_ABAO_H",
+      "subset": "train"
+    },
+    {
+      "model": "0052_H_CERE_H",
+      "subset": "train"
+    },
+    {
+      "model": "0086_H_PULM_PAH",
+      "subset": "train"
+    },
+    {
+      "model": "0088_H_PULM_PAH",
+      "subset": "train"
+    },
+    {
+      "model": "0106_A_CORO_H",
+      "subset": "train"
+    },
+    {
+      "model": "0115_H_PULM_ALGS",
+      "subset": "train"
+    },
+    {
+      "model": "0133_H_PULM_PAH",
+      "subset": "train"
+    },
+    {
+      "model": "0197_H_ABAO_H",
+      "subset": "train"
+    },
+    {
+      "model": "0041_H_ABAO_AAA",
+      "subset": "dense"
+    },
+    {
+      "model": "0066_H_CORO_H",
+      "subset": "dense"
+    },
+    {
+      "model": "0078_H_PULM_H",
+      "subset": "dense"
+    },
+    {
+      "model": "0136_H_CORO_KD",
+      "subset": "dense"
+    },
+    {
+      "model": "0137_H_CORO_KD",
+      "subset": "dense"
+    },
+    {
+      "model": "0167_H_PULMFON_SVD",
+      "subset": "dense"
+    },
+    {
+      "model": "0176_H_CORO_KD",
+      "subset": "dense"
+    },
+    {
+      "model": "0191_H_ABAO_AAA",
+      "subset": "dense"
+    },
+    {
+      "model": "0192_H_ABAO_AAA",
+      "subset": "dense"
+    },
+    {
+      "model": "0240_H_AO_COA",
+      "subset": "dense"
+    },
+    {
+      "model": "0041_H_ABAO_AAA",
+      "subset": "sparse"
+    },
+    {
+      "model": "0066_H_CORO_H",
+      "subset": "sparse"
+    },
+    {
+      "model": "0078_H_PULM_H",
+      "subset": "sparse"
+    },
+    {
+      "model": "0136_H_CORO_KD",
+      "subset": "sparse"
+    },
+    {
+      "model": "0137_H_CORO_KD",
+      "subset": "sparse"
+    },
+    {
+      "model": "0167_H_PULMFON_SVD",
+      "subset": "sparse"
+    },
+    {
+      "model": "0176_H_CORO_KD",
+      "subset": "sparse"
+    },
+    {
+      "model": "0191_H_ABAO_AAA",
+      "subset": "sparse"
+    },
+    {
+      "model": "0192_H_ABAO_AAA",
+      "subset": "sparse"
+    },
+    {
+      "model": "0240_H_AO_COA",
+      "subset": "sparse"
+    }
+  ]
+}

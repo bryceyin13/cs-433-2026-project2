@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+--find-links https://data.pyg.org/whl/torch-2.7.1+cu128.html
+torch==2.7.1+cu128
+torch_cluster==1.6.3+pt27cu128
+numpy==2.1.2
+scipy==1.16.2
+PyYAML==6.0.3
+PyMCubes==0.1.6
+trimesh==4.11.0
+vtk==9.4.2
+warp-lang==1.19.0
