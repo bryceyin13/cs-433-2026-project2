@@ -1,6 +1,4 @@
-# VMR contour reconstruction
-
-A Shape2VecSet model encodes VMR CT contours into a latent set. An SDF decoder reconstructs the surface using Marching Cubes.
+# Reconstructing Vascular Surfaces from CT Contours
 
 ## Setup and data
 
