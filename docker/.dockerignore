@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!install-model
+!sam3d-pip.sh
+!model-env
+!offline_dinov2.py
+
+inference.py
+__pycache__/
+*.pyc
+.DS_Store

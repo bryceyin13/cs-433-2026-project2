@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1:-}" in
+    sam3d|trellis|trellis2) model=$1; shift ;;
+    *) printf 'Usage: model-env {sam3d|trellis|trellis2} exec COMMAND [ARGS...]\n' >&2; exit 2 ;;
+esac
+if [[ "${1:-}" != exec || $# -lt 2 ]]; then
+    printf 'Usage: model-env %s exec COMMAND [ARGS...]\n' "$model" >&2
+    exit 2
+fi
+shift
+
+export CONDA_PREFIX="/opt/envs/$model"
+export PATH="$CONDA_PREFIX/bin:$PATH"
+export PYTHONPATH="/opt/repos/$model:/opt/helpers${PYTHONPATH:+:$PYTHONPATH}"
+export PROJECT_ROOT="${PROJECT_ROOT:-/workspace}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-/tmp/3d-cache}"
+export HF_HOME="${HF_HOME:-$XDG_CACHE_HOME/huggingface}"
+export HF_HUB_CACHE="${HF_HUB_CACHE:-$PROJECT_ROOT/models/cache/huggingface}"
+export TORCH_HOME="${TORCH_HOME:-$PROJECT_ROOT/models/cache/torch}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export ATTN_BACKEND=flash_attn SPARSE_ATTN_BACKEND=flash_attn
+
+case "$model" in
+    sam3d)
+        export MODEL_CHECKPOINT="$PROJECT_ROOT/models/sam-3d-objects/checkpoints/pipeline.yaml"
+        ;;
+    trellis)
+        export MODEL_CHECKPOINT="$PROJECT_ROOT/models/trellis"
+        export SPCONV_ALGO="${SPCONV_ALGO:-native}"
+        ;;
+    trellis2)
+        export MODEL_CHECKPOINT="$PROJECT_ROOT/models/trellis2"
+        ;;
+esac
+exec "$@"

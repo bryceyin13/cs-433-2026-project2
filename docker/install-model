@@ -1,0 +1,153 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+model=$1
+revision=$2
+utils3d='git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8'
+nvdiffrast='git+https://github.com/NVlabs/nvdiffrast.git@v0.4.0'
+export PIP_NO_CACHE_DIR=1
+export FORCE_CUDA=1
+export LIBRARY_PATH="${CUDA_HOME}/lib64/stubs${LIBRARY_PATH:+:$LIBRARY_PATH}"
+
+checkout() {
+    git init -q "$3"
+    git -C "$3" remote add origin "$1"
+    git -C "$3" fetch --depth 1 origin "$2"
+    git -C "$3" checkout --detach FETCH_HEAD
+    git -C "$3" submodule update --init --recursive --depth 1
+}
+
+case "$model" in
+    sam3d)
+        source_repo=https://github.com/facebookresearch/sam-3d-objects.git
+        python_version=3.11
+        torch_version=2.5.1
+        vision_version=0.20.1
+        cuda_wheels=cu121
+        ;;
+    trellis)
+        source_repo=https://github.com/microsoft/TRELLIS.git
+        python_version=3.10
+        torch_version=2.4.0
+        vision_version=0.19.0
+        cuda_wheels=cu121
+        ;;
+    trellis2)
+        source_repo=https://github.com/microsoft/TRELLIS.2.git
+        python_version=3.10
+        torch_version=2.6.0
+        vision_version=0.21.0
+        cuda_wheels=cu124
+        ;;
+    *) exit 2 ;;
+esac
+
+env_dir="/opt/envs/$model"
+repo_dir="/opt/repos/$model"
+micromamba create -y -p "$env_dir" --override-channels -c conda-forge \
+    "python=$python_version" "pip=25.0.1" "setuptools=75.8.2" "wheel=0.45.1"
+micromamba clean --all --yes
+export PATH="$env_dir/bin:$PATH"
+export PIP_CONSTRAINT=/tmp/constraints.txt
+printf 'torch==%s+%s\ntorchvision==%s+%s\n' \
+    "$torch_version" "$cuda_wheels" "$vision_version" "$cuda_wheels" > "$PIP_CONSTRAINT"
+
+pip install --index-url "https://download.pytorch.org/whl/$cuda_wheels" torch torchvision
+pip install ninja packaging psutil 'trimesh==4.6.13'
+checkout "$source_repo" "$revision" "$repo_dir"
+cd "$repo_dir"
+git rev-parse HEAD > SOURCE_COMMIT
+
+case "$model" in
+    sam3d)
+        # Drop upstream training, publishing, notebook and alternate GPU tooling.
+        sed -Ei '/^(auto_gptq|autoflake|bitsandbytes|black|bpy|conda-pack|decord|flake8|Flask|hdfs|jupyter|mosaicml-streaming|nvidia-cuda-nvcc-cu12|nvidia-pyindex|optimum|panda3d-gltf|pdoc3|peft|polyscope|pymongo|pytest|sagemaker|sentence-transformers|torchaudio|usort|wandb|webdataset|xformers)==/d' requirements.txt
+        sed -i '/^gradio==/d' requirements.inference.txt
+        ln -s notebook/inference.py sam3d_notebook_inference.py
+        python - <<'PY'
+from pathlib import Path
+
+path = Path("sam3d_objects/model/backbone/dit/embedder/dino.py")
+source = path.read_text()
+call = "self.backbone = torch.hub.load("
+if source.count(call) != 1:
+    raise RuntimeError(f"Cannot configure the offline DINOv2 loader in {path}")
+source = source.replace("import torch\n", "import torch\nfrom offline_dinov2 import load_dinov2\n", 1)
+path.write_text(source.replace(call, "self.backbone = load_dinov2("))
+
+notebook = Path("notebook/inference.py")
+source = notebook.read_text()
+notebook.write_text(
+    source.replace("import gradio as gr\n", "", 1).replace(
+        "def interactive_visualizer(ply_path):\n",
+        "def interactive_visualizer(ply_path):\n    import gradio as gr\n",
+    )
+)
+PY
+        printf 'numpy<2\ntransformers==4.46.3\n' >> "$PIP_CONSTRAINT"
+        export PIP_EXTRA_INDEX_URL="https://pypi.nvidia.com https://download.pytorch.org/whl/cu121"
+        export PIP_FIND_LINKS=https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.5.1_cu121.html
+        pip install hatchling hatch-requirements-txt 'plyfile==1.1.2'
+        pip install .
+        pip install --no-build-isolation -r requirements.p3d.txt
+        pip install --no-build-isolation -r requirements.inference.txt
+        python patching/hydra
+        ;;
+    trellis)
+        python - <<'PY'
+from pathlib import Path
+
+path = Path("trellis/pipelines/trellis_image_to_3d.py")
+source = path.read_text()
+call = "torch.hub.load('facebookresearch/dinov2', name, pretrained=True)"
+if source.count(call) != 1 or source.count("import rembg\n") != 1:
+    raise RuntimeError(f"Cannot configure offline inference in {path}")
+source = source.replace("import rembg\n", "from offline_dinov2 import load_dinov2\n")
+source = source.replace(call, "load_dinov2('facebookresearch/dinov2', name)")
+start = source.index("        # if has alpha channel")
+end = source.index("        alpha = output_np[:, :, 3]", start)
+source = source[:start] + (
+    "        if input.mode != 'RGBA' or np.all(np.asarray(input)[..., 3] == 255):\n"
+    "            raise ValueError('TRELLIS requires an RGBA image with a foreground mask.')\n"
+    "        output = input\n"
+    "        output_np = np.asarray(output)\n"
+) + source[end:]
+path.write_text(source)
+PY
+        pip install 'numpy<2' 'opencv-python-headless<4.12' \
+            'pymeshfix==0.17.0' 'plyfile==1.1.2' pillow imageio \
+            tqdm easydict scipy open3d xatlas pyvista igraph \
+            'transformers==4.46.3' 'spconv-cu121==2.3.8' "$utils3d"
+        pip install 'kaolin==0.17.0' \
+            --find-links https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.0_cu121.html
+        checkout https://github.com/autonomousvision/mip-splatting.git \
+            dda02ab5ecf45d6edb8c540d9bb65c7e451345a9 /tmp/mip-splatting
+        pip install --no-build-isolation 'flash-attn==2.7.3' "$nvdiffrast" \
+            /tmp/mip-splatting/submodules/diff-gaussian-rasterization
+        rm -rf /tmp/mip-splatting
+        ;;
+    trellis2)
+        pip install tqdm easydict opencv-python-headless \
+            'transformers==4.57.3' zstandard pillow einops kornia timm "$utils3d"
+        checkout https://github.com/JeffreyXiang/CuMesh.git \
+            12289e1062f0603f2f0d0771b02e1395d247f26f /tmp/CuMesh
+        checkout https://github.com/JeffreyXiang/FlexGEMM.git \
+            6dd94a859c26ee8246888502eada3dd8ad85532e /tmp/FlexGEMM
+
+        sed -i \
+            's|cumesh @ git+https://github.com/JeffreyXiang/CuMesh.git|cumesh==0.0.1|' \
+            ./o-voxel/pyproject.toml
+
+        sed -i \
+            's|flex_gemm @ git+https://github.com/JeffreyXiang/FlexGEMM.git|flex_gemm==1.0.0|' \
+            ./o-voxel/pyproject.toml
+
+        pip install --no-build-isolation 'flash-attn==2.7.3' "$nvdiffrast" \
+            /tmp/CuMesh /tmp/FlexGEMM ./o-voxel
+        rm -rf /tmp/CuMesh /tmp/FlexGEMM /root/.cache
+        ;;
+esac
+
+pip check
+pip freeze > "$env_dir/requirements-installed.txt"
+find "$repo_dir" -name .git -prune -exec rm -rf {} +
