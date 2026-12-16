@@ -1,0 +1,356 @@
+{
+  "selection_seed": 42,
+  "multi_views": 4,
+  "cases": {
+    "0041_H_ABAO_AAA": {
+      "single": {
+        "view_id": 3,
+        "file": "0041_H_ABAO_AAA/view_03_el+045_az144.png",
+        "sha256": "b5cdcb4e8952d4cb55266f149b74989cfa18c1aafcc9a0b1991019f4f13becaa"
+      },
+      "multi": [
+        {
+          "view_id": 3,
+          "file": "0041_H_ABAO_AAA/view_03_el+045_az144.png",
+          "sha256": "b5cdcb4e8952d4cb55266f149b74989cfa18c1aafcc9a0b1991019f4f13becaa"
+        },
+        {
+          "view_id": 18,
+          "file": "0041_H_ABAO_AAA/view_18_el-045_az324.png",
+          "sha256": "0d0ea30baf60b617f0e14cf3f15ca7dc02f331e2003bfda366e0f518c5b9b1bc"
+        },
+        {
+          "view_id": 15,
+          "file": "0041_H_ABAO_AAA/view_15_el-045_az108.png",
+          "sha256": "cfccecb6087f2ee14a07075dc175501ac15c9ab0887e1ac90f186304d5a8d1dd"
+        },
+        {
+          "view_id": 1,
+          "file": "0041_H_ABAO_AAA/view_01_el+045_az000.png",
+          "sha256": "909b769e65087bf6e3a1858e309668d8b88a56c072842e3c45693188a222039b"
+        }
+      ],
+      "gt_sha256": "c89e006e68bab0cb248c845de054c7b6c4bb036769686a0f0a497565c85c307e",
+      "center_world": [
+        -0.779496431350708,
+        -1.8630225658416748,
+        -22.75841975212097
+      ]
+    },
+    "0066_H_CORO_H": {
+      "single": {
+        "view_id": 0,
+        "file": "0066_H_CORO_H/view_00_el+090_az000.png",
+        "sha256": "947db23989c0d7ca18ace40ae826346841291dc066613953393f0464e4fc7c37"
+      },
+      "multi": [
+        {
+          "view_id": 0,
+          "file": "0066_H_CORO_H/view_00_el+090_az000.png",
+          "sha256": "947db23989c0d7ca18ace40ae826346841291dc066613953393f0464e4fc7c37"
+        },
+        {
+          "view_id": 19,
+          "file": "0066_H_CORO_H/view_19_el-090_az000.png",
+          "sha256": "1704465de1e0c3e8734abc3bb641de88c10188c03bb0ec2eeea3788260ef7fa4"
+        },
+        {
+          "view_id": 6,
+          "file": "0066_H_CORO_H/view_06_el+000_az000.png",
+          "sha256": "cbf8d40f7e8e0fad85c1e8e6c8b8e6882a839bfb46e902308f6674d03fac9b8b"
+        },
+        {
+          "view_id": 9,
+          "file": "0066_H_CORO_H/view_09_el+000_az135.png",
+          "sha256": "563b51596b83a68be630f8289e73a7cb718abb7fd46a6c3019dbff0c57ae2cd6"
+        }
+      ],
+      "gt_sha256": "ec4bc417dfdc10fe5e478d9f440b92fb0ca2f8edbb946fd139cae5fb8a2263ba",
+      "center_world": [
+        -3.4548401832580566,
+        19.949299812316895,
+        -16.30655527114868
+      ]
+    },
+    "0078_H_PULM_H": {
+      "single": {
+        "view_id": 8,
+        "file": "0078_H_PULM_H/view_08_el+000_az090.png",
+        "sha256": "f7bc50f6f0c592bcea08129e9f5884e5e405fbaaa96d6e9d35612de0ff1daefc"
+      },
+      "multi": [
+        {
+          "view_id": 8,
+          "file": "0078_H_PULM_H/view_08_el+000_az090.png",
+          "sha256": "f7bc50f6f0c592bcea08129e9f5884e5e405fbaaa96d6e9d35612de0ff1daefc"
+        },
+        {
+          "view_id": 12,
+          "file": "0078_H_PULM_H/view_12_el+000_az270.png",
+          "sha256": "dc5e1ff60ee7c329191b5e60759e2e1f220745115e3aaf6163d761331342fe5a"
+        },
+        {
+          "view_id": 0,
+          "file": "0078_H_PULM_H/view_00_el+090_az000.png",
+          "sha256": "72c77c048e6ef0ffa8821fe8e87043beab848e0b79c34be31611f722b5a49aca"
+        },
+        {
+          "view_id": 19,
+          "file": "0078_H_PULM_H/view_19_el-090_az000.png",
+          "sha256": "6944f59972c74615bdd319ae9c2890b8b523a28924e3b25257e81114b4c0bdcf"
+        }
+      ],
+      "gt_sha256": "d1ac6fc54139da007f5b8d65b8c9205f3cc278779be55d08af2ed273c75508c5",
+      "center_world": [
+        0.5887999534606934,
+        2.5291500091552734,
+        -2.078279972076416
+      ]
+    },
+    "0136_H_CORO_KD": {
+      "single": {
+        "view_id": 7,
+        "file": "0136_H_CORO_KD/view_07_el+000_az045.png",
+        "sha256": "784061a67980290c941a901ab1c99897eceb2a9de88b7fb91d23653f92814fa4"
+      },
+      "multi": [
+        {
+          "view_id": 7,
+          "file": "0136_H_CORO_KD/view_07_el+000_az045.png",
+          "sha256": "784061a67980290c941a901ab1c99897eceb2a9de88b7fb91d23653f92814fa4"
+        },
+        {
+          "view_id": 11,
+          "file": "0136_H_CORO_KD/view_11_el+000_az225.png",
+          "sha256": "bb74a051ea747812ed1b61a9ab528bf2d1057ded1437c39f197e8b3340703672"
+        },
+        {
+          "view_id": 0,
+          "file": "0136_H_CORO_KD/view_00_el+090_az000.png",
+          "sha256": "bf56d3bcb1579c78c7220922dced5e76e2d929ccaff098f95decb290c83167e3"
+        },
+        {
+          "view_id": 19,
+          "file": "0136_H_CORO_KD/view_19_el-090_az000.png",
+          "sha256": "edefa3f974bdbf5a3c968e9d2752b6b04ea77b9ff8dd4f23d2a931702cca1653"
+        }
+      ],
+      "gt_sha256": "1c8106d9d95706eb1a9dc0ba6a9804009cdd4d89239d5f2e52baaaf6b3ab6bd0",
+      "center_world": [
+        139.0244255065918,
+        -154.15406799316406,
+        -25.579504013061523
+      ]
+    },
+    "0137_H_CORO_KD": {
+      "single": {
+        "view_id": 7,
+        "file": "0137_H_CORO_KD/view_07_el+000_az045.png",
+        "sha256": "fabf139ec0bbdc69357be37274dd5e183150a264730fd1bef377ca27d65f63f7"
+      },
+      "multi": [
+        {
+          "view_id": 7,
+          "file": "0137_H_CORO_KD/view_07_el+000_az045.png",
+          "sha256": "fabf139ec0bbdc69357be37274dd5e183150a264730fd1bef377ca27d65f63f7"
+        },
+        {
+          "view_id": 11,
+          "file": "0137_H_CORO_KD/view_11_el+000_az225.png",
+          "sha256": "a36ed322fe8be92d270d6c085871bf9de997e7555f6a6ae3a4aec80f0238b694"
+        },
+        {
+          "view_id": 0,
+          "file": "0137_H_CORO_KD/view_00_el+090_az000.png",
+          "sha256": "7dd305a8ba94a35c8bd80a685c0bd753f17dfa43d71944852a105fe1e83331ec"
+        },
+        {
+          "view_id": 19,
+          "file": "0137_H_CORO_KD/view_19_el-090_az000.png",
+          "sha256": "213e2c1146443bfaee1a03749bc3f8921885f3e0fdfbca5fe4ead2d060dfb734"
+        }
+      ],
+      "gt_sha256": "f07c0bad4ccb4ccefe30bb7a85c4183af9e6bc45e0e5f9a1c33f74daf8474665",
+      "center_world": [
+        20.96776008605957,
+        -12.426853895187378,
+        0.31609630584716797
+      ]
+    },
+    "0167_H_PULMFON_SVD": {
+      "single": {
+        "view_id": 4,
+        "file": "0167_H_PULMFON_SVD/view_04_el+045_az216.png",
+        "sha256": "563ae562bcf1133eed4d5026feb9db815884ec162a6e7ebd977655cc7a9eab6e"
+      },
+      "multi": [
+        {
+          "view_id": 4,
+          "file": "0167_H_PULMFON_SVD/view_04_el+045_az216.png",
+          "sha256": "563ae562bcf1133eed4d5026feb9db815884ec162a6e7ebd977655cc7a9eab6e"
+        },
+        {
+          "view_id": 14,
+          "file": "0167_H_PULMFON_SVD/view_14_el-045_az036.png",
+          "sha256": "efff15c4cf4aed43c85e6a4904d8b4dc501e9e4d33754a93f6b0e362bd04ba59"
+        },
+        {
+          "view_id": 1,
+          "file": "0167_H_PULMFON_SVD/view_01_el+045_az000.png",
+          "sha256": "9d98a4f261ad66be51f47753aa10003b7444528e9fd7263984c047ccf244f925"
+        },
+        {
+          "view_id": 17,
+          "file": "0167_H_PULMFON_SVD/view_17_el-045_az252.png",
+          "sha256": "5535ce86524ea725d4dd1542866566c2ae95f232e6fb2d2c49e4b8c1635a8fed"
+        }
+      ],
+      "gt_sha256": "37f2103352282451fd7153307cf6ed081519c43590b4743c2dc2e0cd52a8be5a",
+      "center_world": [
+        15.569026947021484,
+        -15.541505813598633,
+        -3.37149016559124
+      ]
+    },
+    "0176_H_CORO_KD": {
+      "single": {
+        "view_id": 3,
+        "file": "0176_H_CORO_KD/view_03_el+045_az144.png",
+        "sha256": "09dc76ed7992b532d5612b62f2b427d72f575231d2135b32b923455461782bc7"
+      },
+      "multi": [
+        {
+          "view_id": 3,
+          "file": "0176_H_CORO_KD/view_03_el+045_az144.png",
+          "sha256": "09dc76ed7992b532d5612b62f2b427d72f575231d2135b32b923455461782bc7"
+        },
+        {
+          "view_id": 18,
+          "file": "0176_H_CORO_KD/view_18_el-045_az324.png",
+          "sha256": "e26c587d07ce019fa44c23aa990a164150903cc706228e3122addfa9dfb89845"
+        },
+        {
+          "view_id": 15,
+          "file": "0176_H_CORO_KD/view_15_el-045_az108.png",
+          "sha256": "860de7553add8c2a711aaac68219c4244ec71d6d399c23f4bd0007f5d84c4772"
+        },
+        {
+          "view_id": 1,
+          "file": "0176_H_CORO_KD/view_01_el+045_az000.png",
+          "sha256": "62ba868d078787eef0a2a33059ec0448fb4e97581337cef74d1b3896954a1856"
+        }
+      ],
+      "gt_sha256": "2d5258d2b87ec744907fa29b2a81a350b53bef6128fc88ab8fc02b0b9f1bfc2b",
+      "center_world": [
+        -5.911970853805542,
+        5.146103203296661,
+        -10.28615290671587
+      ]
+    },
+    "0191_H_ABAO_AAA": {
+      "single": {
+        "view_id": 17,
+        "file": "0191_H_ABAO_AAA/view_17_el-045_az252.png",
+        "sha256": "f40ebe67e7701ed2aaac4b8a4c19795cc936adb71a5b7f911cd2a2bf657ec399"
+      },
+      "multi": [
+        {
+          "view_id": 17,
+          "file": "0191_H_ABAO_AAA/view_17_el-045_az252.png",
+          "sha256": "f40ebe67e7701ed2aaac4b8a4c19795cc936adb71a5b7f911cd2a2bf657ec399"
+        },
+        {
+          "view_id": 2,
+          "file": "0191_H_ABAO_AAA/view_02_el+045_az072.png",
+          "sha256": "a75134b527c239cdff3ff8bf6415946ac07f795de15543262a25b115ad1809eb"
+        },
+        {
+          "view_id": 14,
+          "file": "0191_H_ABAO_AAA/view_14_el-045_az036.png",
+          "sha256": "5bc5264da193e8ac1b92171681a0a52733c931cbb81a389fc63eb7a4694f425b"
+        },
+        {
+          "view_id": 4,
+          "file": "0191_H_ABAO_AAA/view_04_el+045_az216.png",
+          "sha256": "0da4f65876b11738a4b4a6a6bf019c86eb36c97ccf3ac37c12004d96866b2fb6"
+        }
+      ],
+      "gt_sha256": "90a40b2fb18d766b4f4d7e10b7b67b3400739fb3c9c2c40166e4809ecaf775d0",
+      "center_world": [
+        1.9886044263839722,
+        2.090978264808655,
+        -21.49674963951111
+      ]
+    },
+    "0192_H_ABAO_AAA": {
+      "single": {
+        "view_id": 2,
+        "file": "0192_H_ABAO_AAA/view_02_el+045_az072.png",
+        "sha256": "0a6d72487c86ac12c3ce50fd8adfe49c534dde5c85221ae88cf0ecd80fec84ce"
+      },
+      "multi": [
+        {
+          "view_id": 2,
+          "file": "0192_H_ABAO_AAA/view_02_el+045_az072.png",
+          "sha256": "0a6d72487c86ac12c3ce50fd8adfe49c534dde5c85221ae88cf0ecd80fec84ce"
+        },
+        {
+          "view_id": 17,
+          "file": "0192_H_ABAO_AAA/view_17_el-045_az252.png",
+          "sha256": "aba44527bfc9c2dfa3a84067bbac1d92c4178feea2c948e783dc655012dc093b"
+        },
+        {
+          "view_id": 14,
+          "file": "0192_H_ABAO_AAA/view_14_el-045_az036.png",
+          "sha256": "d3cc94c56cc6d351243d115477a9898174af0edf8f0ed6e8b24f505b020b89ec"
+        },
+        {
+          "view_id": 4,
+          "file": "0192_H_ABAO_AAA/view_04_el+045_az216.png",
+          "sha256": "10f61d632f5917d5ec0de3e728aa9e54ca6831222fe1ebabd188548ebf13700f"
+        }
+      ],
+      "gt_sha256": "a67e2bd22b6a1301d698aeffee6c7c296af10b27b0396e7851f1333a3a7cf7e5",
+      "center_world": [
+        1.59505033493042,
+        -1.356026530265808,
+        -5.9602885246276855
+      ]
+    },
+    "0240_H_AO_COA": {
+      "single": {
+        "view_id": 18,
+        "file": "0240_H_AO_COA/view_18_el-045_az324.png",
+        "sha256": "1eb133c78ffa24b154e353e03b6455247ccdd7200265a77989bad959b27b5bf1"
+      },
+      "multi": [
+        {
+          "view_id": 18,
+          "file": "0240_H_AO_COA/view_18_el-045_az324.png",
+          "sha256": "1eb133c78ffa24b154e353e03b6455247ccdd7200265a77989bad959b27b5bf1"
+        },
+        {
+          "view_id": 3,
+          "file": "0240_H_AO_COA/view_03_el+045_az144.png",
+          "sha256": "54253a99c48381f40d7aaa628fe0a7cf734bd1c9d6aa43090eb31ac50d096d16"
+        },
+        {
+          "view_id": 15,
+          "file": "0240_H_AO_COA/view_15_el-045_az108.png",
+          "sha256": "4614274fc1314340b016032b4a216b8cf48157083154e14f943693ee88a93c35"
+        },
+        {
+          "view_id": 1,
+          "file": "0240_H_AO_COA/view_01_el+045_az000.png",
+          "sha256": "5c96458265aa0236c29ac11a7424eece25fd9596c776650c23f8fd61cf651c9e"
+        }
+      ],
+      "gt_sha256": "8b300373e6ccf3f0c57a339cc82b9365592cbafc0e836f0dd8c42d1391ef2c19",
+      "center_world": [
+        2.0823086500167847,
+        -14.186801433563232,
+        -14.121849298477173
+      ]
+    }
+  }
+}
